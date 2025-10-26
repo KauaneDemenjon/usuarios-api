@@ -93,7 +93,7 @@ class UsuarioServiceTest {
 
 
     @Test
-    @DisplayName("Deve retornar erro se nçao encontrar usuário")
+    @DisplayName("Deve retornar erro se não encontrar usuário")
     void editarUsuario_usuarioNaoEncontrado() {
         Long id = 1L;
         when(repository.findById(id)).thenReturn(null);
@@ -125,6 +125,7 @@ class UsuarioServiceTest {
 
 
     @Test
+    @DisplayName("Deve filtrar o usuario com qualquer parte do nome ou email")
     void deveFiltrarUsuariosComSucesso() {
         // Arrange
         UsuarioDTO filtro = new UsuarioDTO(1l ,"Joao", "joao@teste.com");
@@ -143,6 +144,7 @@ class UsuarioServiceTest {
     }
 
     @Test
+    @DisplayName("Em casos de usuario null não deve retornar nenhum usuario")
     void deveFiltrarUsuariosComCamposNulos() {
         // Arrange
         UsuarioDTO filtro = new UsuarioDTO(null, null, null);
@@ -162,6 +164,7 @@ class UsuarioServiceTest {
 
 
     @Test
+    @DisplayName("Busca feita na tabela de usuarios usando o idUsuario")
     void deveBuscarUsuarioComSucesso() {
         // Arrange
         Usuario usuario = new Usuario();
@@ -181,6 +184,7 @@ class UsuarioServiceTest {
     }
 
     @Test
+    @DisplayName("Em casos de usuario inexistente deve persistir a mensagem correta")
     void deveRetornarNullQuandoUsuarioNaoExiste() {
         // Arrange
         when(repository.findById(99L)).thenReturn(null);
@@ -195,6 +199,7 @@ class UsuarioServiceTest {
 
 
     @Test
+    @DisplayName("Em casos de sucesso para gerar o token")
     void deveGerarTokenComSucesso() {
         // Arrange
         Usuario usuario = new Usuario();
@@ -213,7 +218,7 @@ class UsuarioServiceTest {
             utilities.when(() -> StringUtils.isSenhaCorreta("Pass@123", "Pass@123")).thenReturn(true);
 
             // Act
-            ResponseEntity<ApiResponse<ResponseDTO>> response = usuarioService.refreshToken(body);
+            ResponseEntity<ApiResponse<ResponseDTO>> response = usuarioService.login(body);
 
             // Assert
             assertEquals(OK, response.getStatusCode());
@@ -223,6 +228,7 @@ class UsuarioServiceTest {
 
 
     @Test
+    @DisplayName("Email ou senha incorretos não devem gerar o token e informar no corpo da requisição o erro")
     void deveRetornarErroQuandoUsuarioNaoEncontrado() {
         // Arrange
         LoginRequestDto body = new LoginRequestDto("naoexiste@teste.com", "123");
@@ -230,7 +236,7 @@ class UsuarioServiceTest {
         when(apiResponseFactory.getError(anyString())).thenReturn(new ApiResponse<>());
 
         // Act
-        ResponseEntity<ApiResponse<ResponseDTO>> response = usuarioService.refreshToken(body);
+        ResponseEntity<ApiResponse<ResponseDTO>> response = usuarioService.login(body);
 
         // Assert
         assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());

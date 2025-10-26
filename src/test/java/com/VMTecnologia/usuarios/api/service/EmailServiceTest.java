@@ -1,9 +1,8 @@
 package com.VMTecnologia.usuarios.api.service;
 
 import com.VMTecnologia.usuarios.api.model.Email;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
+
 import static org.mockito.Mockito.*;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -30,6 +29,7 @@ class EmailServiceTest {
     }
 
     @Test
+    @DisplayName("sucesso ao enviar email")
     void testEnviarEmail_Sucesso() {
         Email email = new Email("teste@teste.com", "Assunto", "Mensagem");
 
@@ -41,6 +41,7 @@ class EmailServiceTest {
     }
 
     @Test
+    @DisplayName("Falha ao enviaar emial")
     void testEnviarEmail_Falha() {
         Email email = new Email("teste@teste.com", "Assunto", "Mensagem");
 
