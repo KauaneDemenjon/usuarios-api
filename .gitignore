@@ -33,6 +33,11 @@ build/
 
 ### VS Code ###
 .vscode/
-# Ignorar banco H2
+# Banco H2
 data/*.mv.db
 data/*.trace.db
+
+
+# Logs
+*.log
+.DS_Store
